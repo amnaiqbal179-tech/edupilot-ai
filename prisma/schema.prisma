@@ -1,26 +1,28 @@
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 generator client {
   provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
 }
 
 model User {
-  id            String        @id @default(cuid())
-  name          String?
-  email         String        @unique
-  password      String        // Hashed password for credentials auth
-  university    String?
-  department    String?
-  semester      String?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  id           String      @id @default(cuid())
+  name         String?
+  email        String      @unique
+  password     String      // Hashed password for credentials auth
+  university   String?
+  department   String?
+  semester     String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
   
-  assignments   Assignment[]
-  notes         Notes[]
-  quizzes       Quiz[]
-  studyPlans    StudyPlan[]
+  assignments  Assignment[]
+  notes        Notes[]
+  quizzes      Quiz[]
+  studyPlans   StudyPlan[]
 }
 
 model Assignment {
